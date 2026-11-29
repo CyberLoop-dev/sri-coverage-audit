@@ -28,6 +28,8 @@ class AssetParser(HTMLParser):
             return
         integrity = data.get("integrity", "").strip()
         crossorigin = data.get("crossorigin", "").strip().lower()
+        if "crossorigin" in data and not crossorigin:
+            crossorigin = "anonymous"
         if not integrity:
             status = "missing-integrity"
             detail = "External asset has no integrity attribute."
